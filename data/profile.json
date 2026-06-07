@@ -1,0 +1,118 @@
+{
+  "name": "Arth Gada",
+  "title": "B.E. Computer Science @ BITS Pilani · Robotics & AI/ML",
+  "tagline": "I build systems that can think.",
+  "about": "CS undergrad at BITS Pilani (2028) with a passion for robotics, AI/ML, and whatever you throw acorss me ;)",
+  "email": "f20240570@pilani.bits-pilani.ac.in",
+  "github": "https://github.com/TheActualPlayer07",
+  "linkedin": "https://www.linkedin.com/in/arth-gada-694b57243/",
+  "resume": "#",
+  "location": "BITS Pilani, Rajasthan",
+  "skills": {
+    "Languages": ["C++", "Python", "Embedded C"],
+    "Robotics & Systems": ["ROS2 (Nav2)", "2D SLAM", "PID Control", "Path Planning"],
+    "AI / ML": ["YOLO", "Remote Sensing", "Object Detection", "AI Modelling"],
+    "Hardware": ["PCB Design", "Teensy 4.1", "Motor Drivers", "IMU", "IR Sensors", "Encoders"],
+    "Tools": ["Git", "KiCad", "Gazebo", "Linux"]
+  },
+  "experience": [
+    {
+      "company": "Team Anant, BITS Pilani",
+      "role": "Technical Team Member — Payload Subsystem",
+      "duration": "March 2025 – Present",
+      "description": "Developing AI models and applying remote sensing techniques to analyse and draw inferences from imagery captured by the team's CubeSat.",
+      "highlights": [
+        "Building AI inference pipeline for satellite imagery",
+        "Remote sensing analysis on CubeSat data",
+        "Cross-functional work across payload and software teams"
+      ]
+    },
+    {
+      "company": "Oasis & APOGEE, BITS Pilani",
+      "role": "Core Member — Sponsorship & Marketing",
+      "duration": "April 2025 – Present",
+      "description": "Driving sponsorship acquisition for BITS Pilani's flagship technical and cultural fests.",
+      "highlights": [
+        "Secured sponsorships worth ₹10L+ across Oasis and APOGEE",
+        "Identified prospects and executed targeted outreach strategies",
+        "Coordinated sponsor deliverables with operations and marketing teams"
+      ]
+    },
+    {
+      "company": "IEEE BITS Pilani Student Chapter",
+      "role": "Member",
+      "duration": "September 2024 – Present",
+      "description": "Active member working on hardware and embedded systems projects for the chapter.",
+      "highlights": [
+        "Developed a micromouse robot for APOGEE competition",
+        "Worked on PCB design, embedded control, and maze-solving algorithms"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Autonomous Robot - NXP AIM 2025",
+      "description": "Autonomous robot for object search and navigation in simulation using 2D SLAM. Ranked 2nd at the NXP AIM 2025 regional finals at IIIT Delhi — completed the map in 2 min 37 s with 23/24 objects detected in a single run.",
+      "tech": ["ROS2", "Nav2", "YOLO", "2D SLAM", "Python", "C++"],
+      "link": "",
+      "github": "",
+      "highlights": [
+        "Ranked 2nd at NXP AIM 2025 regional finals, IIIT Delhi",
+        "23/24 objects detected in a single run in 2 min 37 s",
+        "Closest-frontier selection strategy for efficient map exploration",
+        "YOLO-based perception pipeline during motion"
+      ]
+    },
+    {
+      "name": "Autonomous Maze-Solving Micromouse",
+      "description": "From-scratch autonomous micromouse robot — custom PCB, Teensy 4.1, Flood Fill maze solver, PID motion control, and real-time IR wall detection.",
+      "tech": ["Teensy 4.1", "C++", "PID", "PCB Design", "Flood Fill", "KiCad"],
+      "link": "",
+      "github": "",
+      "highlights": [
+        "Custom PCB integrating MCU, motor drivers, IR sensors, IMU, encoders",
+        "Flood Fill algorithm with dynamic maze mapping",
+        "Closed-loop PID control using encoder + IMU feedback",
+        "Optimised shortest path traversal for post-exploration runs"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "BITS Pilani",
+      "degree": "B.E. Computer Science",
+      "duration": "2024 – 2028",
+      "grade": "CGPA: 8.93",
+      "highlights": ["Robotics", "AI & ML", "Embedded Systems", "Algorithms"]
+    },
+    {
+      "institution": "Pace Junior Science College, Andheri",
+      "degree": "Class XII — Science (HSC)",
+      "duration": "2024",
+      "grade": "95.17%",
+      "highlights": ["Physics", "Chemistry", "Mathematics"]
+    },
+    {
+      "institution": "Universal School, Ghatkopar",
+      "degree": "Class X (IGCSE)",
+      "duration": "2022",
+      "grade": "95.00%",
+      "highlights": []
+    }
+  ],
+  "achievements": [
+    "Ranked 2nd at NXP AIM 2025 Regional Finals, IIIT Delhi",
+    "Secured ₹10L+ in sponsorships for BITS Pilani's flagship fests",
+    "CGPA 8.85 at BITS Pilani",
+    "95.17% in Class XII HSC; 95% in Class X IGCSE"
+  ],
+  "sampleQA": [
+    { "q": "What is Arth currently studying?", "a": "B.E. Computer Science at BITS Pilani, graduating in 2028. CGPA is 8.85." },
+    { "q": "Tell me about the NXP AIM project.", "a": "Arth built an autonomous robot for object search and navigation using 2D SLAM and YOLO. He ranked 2nd at the regional finals at IIIT Delhi, completing the map in 2 min 37 s with 23/24 objects detected." },
+    { "q": "What is the micromouse project?", "a": "A fully autonomous maze-solving robot built from scratch — custom PCB, Teensy 4.1, Flood Fill algorithm, PID motion control, and IR-based wall detection." },
+    { "q": "What robotics stack does Arth use?", "a": "ROS2 with Nav2 for path planning, 2D SLAM for mapping and localisation, YOLO for perception, and C++/Python for implementation." },
+    { "q": "How can I contact Arth?", "a": "Email at f20240570@pilani.bits-pilani.ac.in or via LinkedIn." },
+    { "q": "What hardware skills does Arth have?", "a": "PCB design (KiCad), Teensy 4.1, motor drivers, IMU, IR sensors, and encoder interfaces. He designed and built custom PCBs for the micromouse project." },
+    { "q": "What is Team Anant?", "a": "Team Anant is BITS Pilani's student satellite team. Arth is part of the Payload Subsystem, building AI models and using remote sensing on CubeSat imagery." }
+  ]
+}

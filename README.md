@@ -1,49 +1,58 @@
-# AI Portfolio Copilot
+# Arth Gada — AI Portfolio Copilot
 
-A smart, client-facing career portfolio powered by Claude AI. Anyone can ask questions about your work, skills, and experience and get answers grounded in your real profile data.
+A smart, client-facing career portfolio powered by Claude AI. Ask anything about my work, skills, and experience and get answers grounded in my real profile data — no hallucinations.
+
+**Live:** [ai-portfolio-xyz.vercel.app](https://ai-portfolio-xyz.vercel.app) ← replace with your Vercel URL  
+**Repo:** [github.com/TheActualPlayer07/arth-portfolio](https://github.com/TheActualPlayer07/arth-portfolio)
+
+---
 
 ## Stack
 
-- **Frontend**: Next.js 15 (App Router) + TypeScript + Tailwind CSS
-- **AI**: Claude API (`claude-sonnet-4-20250514`) via `@anthropic-ai/sdk`
-- **Data Layer**: `data/profile.json` — single source of truth for all content
-- **Deploy**: Vercel (zero config)
+| Layer | Tech |
+|---|---|
+| Frontend | Next.js 15 (App Router) + TypeScript + Tailwind CSS |
+| AI | Claude API (`claude-sonnet-4-20250514`) via `@anthropic-ai/sdk` |
+| Data | `data/profile.json` — single source of truth |
+| Deploy | Vercel |
+
+---
 
 ## Architecture
 
 ```
-app/
-  page.tsx          → Full portfolio UI (all sections + AI chat widget)
-  layout.tsx        → Root layout + metadata
-  api/chat/route.ts → AI Q&A endpoint (POST /api/chat)
-  globals.css       → Design system (CSS vars, animations, typography)
-data/
-  profile.json      → ALL your content lives here (edit this)
+arth-portfolio/
+├── app/
+│   ├── page.tsx              # Full portfolio UI (all sections + AI chat widget)
+│   ├── layout.tsx            # Root layout + metadata
+│   ├── globals.css           # Design system (CSS vars, animations, typography)
+│   └── api/chat/route.ts     # AI Q&A endpoint (POST /api/chat)
+├── data/
+│   └── profile.json          # All content lives here
+└── .env.local                # ANTHROPIC_API_KEY (not committed)
 ```
 
 ### AI Design
 
-- The system prompt injects the full `profile.json` as context
-- Claude is instructed to answer ONLY from that data — no hallucinations
-- Unknown questions are handled gracefully ("I don't have info on that")
-- Conversation history is passed on each request for multi-turn Q&A
+- The system prompt injects the full `profile.json` as context on every request
+- Claude is instructed to answer **only** from that data — no hallucinations
+- Unknown questions are handled gracefully
+- Full conversation history is passed on each request for multi-turn Q&A
+
+---
 
 ## Setup
 
 ```bash
 # 1. Clone and install
-git clone <your-repo>
-cd ai-portfolio
+git clone https://github.com/TheActualPlayer07/arth-portfolio.git
+cd arth-portfolio
 npm install
 
-# 2. Add your API key
-cp .env.local.example .env.local
-# Edit .env.local → set ANTHROPIC_API_KEY=sk-ant-...
+# 2. Add API key
+echo "ANTHROPIC_API_KEY=sk-ant-..." > .env.local
 
-# 3. Fill in your data
-# Edit data/profile.json with your real info
-
-# 4. Run locally
+# 3. Run locally
 npm run dev
 # → http://localhost:3000
 ```
@@ -52,40 +61,37 @@ npm run dev
 
 ```bash
 npx vercel
-# Add ANTHROPIC_API_KEY in Vercel dashboard → Settings → Environment Variables
+# Add ANTHROPIC_API_KEY in Vercel → Settings → Environment Variables
 ```
 
-## Customize
+---
 
-- **Your data**: Edit `data/profile.json` — all sections auto-update
-- **Colors**: Edit CSS variables in `app/globals.css` (`:root` block)
-- **AI personality**: Edit the `SYSTEM_PROMPT` in `app/api/chat/route.ts`
+## Sample Q&A (for testing)
 
-## Sample Q&A Pairs (for demo/testing)
-
-| Question | Expected answer |
+| Question | What it tests |
 |---|---|
-| What tech stack do you use? | Python/TypeScript, ML frameworks, Next.js |
-| Tell me about your ML work | Demand forecasting, ensemble models, R² |
-| What projects have you built? | Lists projects from profile.json |
-| What roles are you open to? | From profile data |
-| How can I contact you? | Email + LinkedIn from profile |
-| What's your education? | University, degree, grade |
-| What are your achievements? | From achievements array |
-| Do you know React? | Yes, from skills list |
-| What is your GPA? | From education.grade |
-| Tell me something not in your profile | Graceful "I don't have that info" |
+| What is Arth currently studying? | Basic profile retrieval |
+| Tell me about the NXP AIM project | Project detail accuracy |
+| What robotics stack does Arth use? | Skills grounding |
+| What hardware skills does Arth have? | Cross-section retrieval |
+| What is Team Anant? | Experience context |
+| How can I contact Arth? | Contact grounding |
+| What is Arth's CGPA? | Education data |
+| Does Arth know ROS2? | Skill lookup |
+| What did Arth score in Class XII? | Academic history |
+| Tell me something not in the profile | Edge case / graceful fallback |
+
+---
 
 ## Challenges & Decisions
 
-- **Grounding**: Injecting full JSON as system context is simple and reliable for this size. For larger profiles, RAG with embeddings would be better.
-- **No DB needed**: Profile as JSON keeps setup frictionless for a personal portfolio.
-- **Edge cases**: The system prompt explicitly forbids hallucination and handles unknown questions.
+- **Grounding over RAG**: For a single-person portfolio, injecting the full JSON as system context is simpler and more reliable than a vector DB. For larger content (blog posts, case studies), RAG would be the next step.
+- **JSON as data layer**: Keeps setup frictionless — no DB, no CMS, one file to edit.
+- **Edge cases**: System prompt explicitly forbids fabrication; Claude gracefully says "I don't have that info" for out-of-scope questions.
 
 ## Future Plans
 
-- [ ] Add RAG pipeline for longer content (blog posts, detailed case studies)
+- [ ] RAG pipeline for longer content (blog posts, project writeups)
 - [ ] Voice input/output
-- [ ] Analytics on questions asked
-- [ ] CMS integration (Sanity, Contentful)
-- [ ] PDF resume generation
+- [ ] Analytics on questions asked by visitors
+- [ ] PDF resume generation on demand
