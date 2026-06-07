@@ -2,7 +2,7 @@
 
 A smart, client-facing career portfolio powered by Claude AI. Ask anything about my work, skills, and experience and get answers grounded in my real profile data — no hallucinations.
 
-**Live:** [ai-portfolio-xyz.vercel.app](https://ai-portfolio-xyz.vercel.app) ← replace with your Vercel URL  
+**Live:** [https://arth-portfolio-lac.vercel.app/]
 **Repo:** [github.com/TheActualPlayer07/arth-portfolio](https://github.com/TheActualPlayer07/arth-portfolio)
 
 ---
